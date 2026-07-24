@@ -6,8 +6,7 @@ In a certain sense, the present pipeline follows a similar logic used in Buscoge
 
 # Installation
 
-The easiest way is simple clone the git repository, but is also possible to download everything manually. It needs nexflow and conda/mamba installed to run.
-
+The main dependencies are nextflow (https://www.nextflow.io/) and one of the several conda/mamba distributions (I have been using Miniforge). The easiest way is simple clone the git repository, but is also possible to download everything manually.
 ```bash
 git clone https://github.com/rbelmontelopes/impclass.git
 ```
