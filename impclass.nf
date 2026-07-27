@@ -2,7 +2,7 @@
 
 
 include { DOWNLOAD_DEHYDRATED; REHYDRATE; LOAD_MANUAL_DATASET } from './modules/download_or_load'
-include { RENAME_FASTA } from './modules/rename_fasta'
+include { RENAME_REF_FASTA;RENAME_ID_FASTA } from './modules/rename_fasta'
 
 include {
     PREPARE_BUSCO_DB
@@ -120,7 +120,7 @@ if (params.manual_dataset) {
 
     }
 
-    renamed = RENAME_FASTA(
+    renamed = RENAME_REF_FASTA(
         data[0],      // assembly_data_report.jsonl
         data[1]       // FASTA files
     ).fasta
@@ -152,9 +152,13 @@ if (params.manual_dataset) {
         identify_genomes = Channel
             .fromPath("${params.identify_dir}/*.fna")
 
-
+	
+	identify_genomes_renamed=RENAME_ID_FASTA(identify_genomes)
+	
+	identify_genomes_renamed=identify_genomes_renamed.flatten()
+	
         identify_proteins = RUN_BUSCO_IDENTIFY(
-            identify_genomes,
+            identify_genomes_renamed,
             busco_db,
             "identify_buscos"
         )
