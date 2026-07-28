@@ -145,7 +145,7 @@ def main():
 
             safe=sanitize_name(filaname)
 
-            shutil.copy2(fasta, f"{outdir}/{safe}.fna")
+            shutil.copy2(fasta, f"{outdir}/ID_{safe}.fna")
 
 
 if __name__ == "__main__":
