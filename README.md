@@ -95,7 +95,7 @@ The basic structure of the results directory is show below.
 
 - **orthofinder_db** contains the core database used to assign the new genomes. This can be re-used for further analysis (i.e. if you find that just the NCBI reference genomes do not give you enough resolution, add additional genomes to the directory with genomes to identify an run the pipeline indicating the folder with the results of the core database, it will be faster than create the core database again)
 
-### Technical stuff
+### Technicalities
 
 The pipeline was build on Ubuntu 22.04 and nextflow 24.04.4, and also tested in Ubuntu 26 with nextflow 26.04.06, and is expected to work in other Unix based systems, but is unsure if it will work on Windows based machines due to the use of Unix command line tools.
 
@@ -103,6 +103,9 @@ It relies on Conda/Mamba to install the needed enviroments (*ncbi_datasets_cli*,
 
 The script will also output execution reports to the Results folder. A test run (13th Gen Intel(R) Core(TM) i9-13900H, running on a SSD) with the taxon set to *Fonsecaea*, that downloads 6 genomes, and another 2 *Fonsecaea* non-reference genomes passed as to identify took 2h 57m 51s to execute with the parameters found in the *params.yml* file. The BUSCO runs had the longer durations and cpu usage, while the creation of the Orthofinder core database was the step that used more RAM memory.
 
+# Funding
+
+This pipeline was developed for the CRYPTOMARS project (Selbmann et al. 2025), with funding from the Italian Space Agency (Agenzia Spaziale Italiana) (2023-12-U.0).
 
 # References
 
@@ -116,4 +119,5 @@ Webster J., Chapman T.A. Buscogeny: A BUSCO leveraged phylogenomic tree builder.
 
 Zhang C., Nielsen R., Mirarab S. ASTER: A Package for Large-Scale Phylogenomic Reconstructions, Molecular Biology and Evolution, Volume 42, Issue 8, August 2025, msaf172, https://doi.org/10.1093/molbev/msaf172
 
+Selbmann L, Del Franco C, Stoppiello GA, Ripa C, Belmonte Lopes R, Donati C, Franceschi P, Garcia-Aloy M, Cemmi A, Di Sarcina I, Bazzano G, Ronsivalle C, Nenzi P, Murra D, Bollanti, Vicenti MA, Piccinini M, Baqué, Pedone M, Pezzilli S. The CRYPTOMARS project: a multi-omic approach for studying Antarctic cryptoendolithic communities as Martian-analog life-forms. International Journal of Astrobiology. 2025;24:e17. doi:10.1017/S1473550425100104
 
